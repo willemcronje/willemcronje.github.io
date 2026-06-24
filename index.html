@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Willem Cronjé - Data & Decision Scientist</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --primary-dark: #1a3a3a;
+            --primary-light: #2c5f5f;
+            --accent: #b8860b;
+            --text-dark: #1a1a1a;
+            --text-light: #ffffff;
+            --bg-light: #f8f9fa;
+            --border-color: #e0e0e0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: var(--bg-light);
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--primary-dark);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-light) 100%);
+            color: var(--text-light);
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        .hero-divider {
+            width: 80px;
+            height: 3px;
+            background: var(--accent);
+            margin: 1.5rem auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(184, 134, 11, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-light);
+            border: 2px solid var(--text-light);
+        }
+
+        .btn-secondary:hover {
+            background: var(--text-light);
+            color: var(--primary-dark);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Section Styling */
+        section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: var(--primary-dark);
+            border-bottom: 3px solid var(--accent);
+            padding-bottom: 0.75rem;
+            display: inline-block;
+        }
+
+        /* About Section */
+        .about {
+            background: white;
+        }
+
+        .about-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #555;
+            max-width: 800px;
+        }
+
+        /* Experience Section */
+        .experience {
+            background: var(--bg-light);
+        }
+
+        .job {
+            background: white;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--accent);
+            border-radius: 4px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .job-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .job-company {
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .job-date {
+            color: #999;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .job-description {
+            color: #555;
+            line-height: 1.7;
+        }
+
+        .job-description ul {
+            margin-left: 1.5rem;
+            margin-top: 0.75rem;
+        }
+
+        .job-description li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Education Section */
+        .education {
+            background: white;
+        }
+
+        .education-item {
+            padding: 1.5rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .education-item:last-child {
+            border-bottom: none;
+        }
+
+        .degree {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+            margin-bottom: 0.25rem;
+        }
+
+        .school {
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .year {
+            color: #999;
+            font-size: 0.95rem;
+        }
+
+        .specialization {
+            color: #666;
+            font-style: italic;
+            margin-top: 0.5rem;
+        }
+
+        /* Skills Section */
+        .skills {
+            background: var(--bg-light);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .skill-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 4px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .skill-category {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+        }
+
+        .skill-list {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        /* Strengths Section */
+        .strengths {
+            background: white;
+        }
+
+        .strengths-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .strength-column h3 {
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .strength-column ul {
+            list-style: none;
+        }
+
+        .strength-column li {
+            padding: 0.75rem 0;
+            color: #555;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .strength-column li:before {
+            content: "▸ ";
+            color: var(--accent);
+            font-weight: bold;
+            margin-right: 0.75rem;
+        }
+
+        /* Expandable Strength Descriptions */
+        .strength-item {
+            background: white;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+            border-radius: 4px;
+            border-left: 4px solid var(--accent);
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            -webkit-user-select: none;
+            user-select: none;
+            touch-action: manipulation;
+        }
+
+        .strength-item:active {
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transform: translateX(2px);
+        }
+
+        .strength-item:hover {
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transform: translateX(4px);
+        }
+
+        .strength-item-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            pointer-events: none;
+        }
+
+        .strength-item-title .icon {
+            color: var(--accent);
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .strength-item-description {
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transition: all 0.3s ease;
+            margin-top: 0;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .strength-item.active .strength-item-description {
+            max-height: 500px;
+            opacity: 1;
+            margin-top: 1rem;
+        }
+
+        .strength-item.active .icon {
+            transform: rotate(180deg);
+        }
+
+        /* Achievements Section */
+        .achievements {
+            background: white;
+        }
+
+        .achievement-card {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-light) 100%);
+            color: var(--text-light);
+            padding: 2rem;
+            border-radius: 4px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .achievement-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.75rem;
+            color: var(--accent);
+        }
+
+        .achievement-card p {
+            margin-bottom: 0.75rem;
+            line-height: 1.7;
+        }
+
+        .achievement-highlight {
+            background: rgba(255,255,255,0.1);
+            padding: 1rem;
+            border-left: 3px solid var(--accent);
+            border-radius: 2px;
+            margin-top: 1rem;
+            font-size: 1.05rem;
+            font-weight: 500;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-light) 100%);
+            color: var(--text-light);
+            text-align: center;
+        }
+
+        .contact h2 {
+            color: var(--text-light);
+            border-color: var(--accent);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .contact-item {
+            background: rgba(255,255,255,0.1);
+            padding: 1.5rem;
+            border-radius: 4px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .contact-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        .contact-item h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .contact-item a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .contact-item a:hover {
+            color: var(--accent);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-dark);
+            color: var(--text-light);
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.2rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+
+            section {
+                padding: 2rem 1rem;
+            }
+
+            section h2 {
+                font-size: 1.5rem;
+            }
+
+            .strengths-content {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .strength-item {
+                padding: 1rem;
+            }
+
+            .strength-item-title {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <div class="hero-content">
+            <h1>Willem Cronjé</h1>
+            <p class="subtitle">Data & Decision Scientist</p>
+            <div class="hero-divider"></div>
+            <p style="font-size: 1.1rem; margin-bottom: 2rem;">Driving data-driven decision making in credit risk and portfolio management at Capitec Bank</p>
+            <div class="cta-buttons">
+                <a href="#contact" class="btn btn-primary">Get In Touch</a>
+                <a href="mailto:wacronje62@gmail.com" class="btn btn-secondary">Send Email</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <h2>About Me</h2>
+        <div class="about-content">
+            <p>Excited by the potential of adding value through data, I embarked on a journey of growth and development in the field of statistics. I've learnt that behind the complex calculations and colourful dashboards lie the tremendous efforts and expertise of a team of tech professionals. Therefore, I believe that a well-functioning team is the first step to delivering high-quality data solutions that can enhance decision-making in almost any industry.</p>
+            <p style="margin-top: 1.5rem;">While I am confident working independently, I thrive in a great team environment and cherish every opportunity to learn from others as I strive to enhance my skills and achieve excellence in my work.</p>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="experience">
+        <h2>Experience</h2>
+
+        <div class="job">
+            <div class="job-company">Capitec Bank</div>
+            <div class="job-title">Decision Scientist</div>
+            <div class="job-date">January 2025 – Present</div>
+            <div class="job-description">
+                <ul>
+                    <li>Developing credit scorecards within the Credit Collections & Recoveries division</li>
+                    <li>Leveraging SAS Viya for model development and deployment</li>
+                    <li>Enhancing decision-making processes through advanced statistical modeling</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="job">
+            <div class="job-company">Capitec Bank</div>
+            <div class="job-title">Student Intern</div>
+            <div class="job-date">July – December 2024</div>
+            <div class="job-description">
+                <ul>
+                    <li>Completed an industry-directed MSc thesis within the Credit Granting division</li>
+                    <li>Enhanced risk classification in credit granting processes</li>
+                    <li>Applied statistical science to solve real-world banking challenges</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="job">
+            <div class="job-company">Two-A-Day Group</div>
+            <div class="job-title">Data Scientist</div>
+            <div class="job-date">January – December 2023</div>
+            <div class="job-description">
+                <ul>
+                    <li>Queried and processed data from multiple databases</li>
+                    <li>Built machine learning models to optimise coldstore supply chains</li>
+                    <li>Developed dashboards for data visualisation and reporting using Metabase</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="education">
+        <h2>Education</h2>
+
+        <div class="education-item">
+            <div class="school">University of the Western Cape</div>
+            <div class="degree">Master's in Statistical Science</div>
+            <div class="specialization">Specialisation in Data Science</div>
+            <div class="year">2024</div>
+        </div>
+
+        <div class="education-item">
+            <div class="school">Stellenbosch University</div>
+            <div class="degree">Honours in Statistics</div>
+            <div class="year">2022</div>
+        </div>
+
+        <div class="education-item">
+            <div class="school">Stellenbosch University</div>
+            <div class="degree">Bachelor of Commerce</div>
+            <div class="specialization">Business Analytics & Statistics</div>
+            <div class="year">2018 – 2021</div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills">
+        <h2>Technical Skills</h2>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <div class="skill-category">Programming</div>
+                <div class="skill-list">
+                    SAS<br>
+                    Python<br>
+                    SQL<br>
+                    R
+                </div>
+            </div>
+            <div class="skill-card">
+                <div class="skill-category">Analytics</div>
+                <div class="skill-list">
+                    Statistical Modeling<br>
+                    Machine Learning<br>
+                    Credit Risk Analysis<br>
+                    Data Visualization
+                </div>
+            </div>
+            <div class="skill-card">
+                <div class="skill-category">Tools & Platforms</div>
+                <div class="skill-list">
+                    SAS Viya<br>
+                    Metabase<br>
+                    Dashboard Development
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Strengths & Interests Section -->
+    <section class="strengths">
+        <h2>Gallup StrengthsFinder Profile</h2>
+        <p style="color: #666; margin-bottom: 2rem; font-size: 0.95rem;">Tap each strength to learn more about how it defines my approach to work and relationships.</p>
+
+        <div class="strength-item">
+            <div class="strength-item-title">
+                1. Developer <span class="icon">▼</span>
+            </div>
+            <div class="strength-item-description">
+                I recognize and cultivate potential in others. I spot signs of improvement and derive satisfaction from seeing people develop and grow. I naturally lift the spirits of those around me, making them feel valued and appreciated.
+            </div>
+        </div>
+
+        <div class="strength-item">
+            <div class="strength-item-title">
+                2. Relator <span class="icon">▼</span>
+            </div>
+            <div class="strength-item-description">
+                I enjoy close, authentic relationships and find deep satisfaction in working hard with friends toward shared goals. I'm genuine, straightforward, and prefer spending time with people who are equally candid about their strengths and limitations.
+            </div>
+        </div>
+
+        <div class="strength-item">
+            <div class="strength-item-title">
+                3. Positivity <span class="icon">▼</span>
+            </div>
+            <div class="strength-item-description">
+                I have contagious enthusiasm and optimism. I can get others excited about what they're going to do and help them see the positive side of life. People appreciate my ability to bring energy and encouragement to team efforts.
+            </div>
+        </div>
+
+        <div class="strength-item">
+            <div class="strength-item-title">
+                4. Consistency <span class="icon">▼</span>
+            </div>
+            <div class="strength-item-description">
+                I'm keenly aware of fairness and treating people equally. I crave stable routines and clear procedures that everyone can follow, helping create predictability and trust in my work environment.
+            </div>
+        </div>
+
+        <div class="strength-item">
+            <div class="strength-item-title">
+                5. Discipline <span class="icon">▼</span>
+            </div>
+            <div class="strength-item-description">
+                I thrive on routine and structure. My world is best described by the order I create—I'm organized, methodical, and take pride in being well-prepared and efficient in my approach to tasks and projects.
+            </div>
+        </div>
+
+        <div class="strengths-content" style="margin-top: 2rem; border-top: 2px solid var(--border-color); padding-top: 2rem;">
+            <div class="strength-column">
+                <h3>Personal Interests</h3>
+                <ul>
+                    <li>Outdoors & Fishing</li>
+                    <li>Trail Running</li>
+                    <li>Music</li>
+                    <li>Community Service</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section class="achievements">
+        <h2>Key Achievements</h2>
+
+        <div class="achievement-card">
+            <h3>🏆 SAS Statistics Achiever Award</h3>
+            <p>Awarded the prestigious <strong>SAS Statistics Achiever Certificate</strong> for Best 2024 MSc Student during my time completing my <strong>Master of Science degree in Statistical Science</strong> (specializing in Data Science) at the <strong>University of the Western Cape</strong>. This recognition reflects my dedication to excellence in statistical science and my commitment to mastering complex analytical concepts in data-driven decision making.</p>
+            <div class="achievement-highlight">
+                Best 2024 MSc Student | SAS Statistics Achiever Recipient | Data Science Specialization
+            </div>
+        </div>
+
+        <div class="achievement-card">
+            <h3>☁️ AWS Certified Cloud Practitioner</h3>
+            <p>Successfully obtained the <strong>AWS Certified Cloud Practitioner</strong> certification, demonstrating foundational knowledge of AWS cloud services, core concepts, and best practices. This credential validates my understanding of cloud computing fundamentals and AWS platform capabilities.</p>
+            <div class="achievement-highlight">
+                AWS Cloud Practitioner Certified | Cloud Computing Fundamentals
+            </div>
+            <div style="margin-top: 1.5rem;">
+                <a href="https://www.credly.com/badges/f3558093-d3ed-4be8-8d64-4c5d3983de4d/linked_in_profile" target="_blank" style="background: rgba(255,255,255,0.2); color: var(--text-light); padding: 0.75rem 1.5rem; border-radius: 4px; text-decoration: none; border: 1px solid rgba(255,255,255,0.3); cursor: pointer; display: inline-block;">🔗 View Credential</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <h2>Let's Connect</h2>
+        <div class="contact-grid">
+            <div class="contact-item">
+                <div class="contact-icon">📧</div>
+                <h3>Email</h3>
+                <a href="mailto:wacronje62@gmail.com">wacronje62@gmail.com</a>
+            </div>
+            <div class="contact-item">
+                <div class="contact-icon">📱</div>
+                <h3>Phone</h3>
+                <a href="tel:+27714601674">+27 71 460 1674</a>
+            </div>
+            <div class="contact-item">
+                <div class="contact-icon">📍</div>
+                <h3>Location</h3>
+                <p>Cape Town, South Africa</p>
+            </div>
+            <div class="contact-item">
+                <div class="contact-icon">💼</div>
+                <h3>LinkedIn</h3>
+                <a href="https://www.linkedin.com/in/willem-cronj%C3%A9-64760521a/" target="_blank">Connect with me</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Willem Cronjé. All rights reserved.</p>
+        <p style="margin-top: 0.5rem; font-size: 0.85rem;">Crafted with precision and attention to detail</p>
+    </footer>
+
+    <script>
+        // Initialize strength items with event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            const strengthItems = document.querySelectorAll('.strength-item');
+
+            strengthItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    // Prevent any default behavior
+                    e.preventDefault();
+                    e.stopPropagation();
+
+                    // Close other items when opening a new one (optional)
+                    // Uncomment the line below if you want only one open at a time
+                    // strengthItems.forEach(otherItem => {
+                    //     if (otherItem !== item) otherItem.classList.remove('active');
+                    // });
+
+                    // Toggle current item
+                    this.classList.toggle('active');
+                });
+
+                // Also support touch events explicitly
+                item.addEventListener('touchend', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    this.classList.toggle('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
